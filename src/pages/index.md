@@ -94,10 +94,10 @@ tables:
     title: How to Get Involved.
   rightTable:
     button:
-      link: 'https://www.starlingx.io/blog/starlingx-release-13/‘
+      link: 'https://www.starlingx.io/blog/starlingx-release-13/'
       text: Read the Blog Post
     text: >
-      StarlingX Release 13.0 is now available. The open source dstributed computing and
+      StarlingX Release 13.0 is now available. The open source distributed computing and
       IoT cloud platform optimized for low latency and high performance
       applications is creating a fusion between OpenStack and Kubernetes and
       integrating further open source building blocks to host edge and cloud
