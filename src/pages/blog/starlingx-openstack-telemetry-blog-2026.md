@@ -20,7 +20,7 @@ Visibility is essential for reliable cloud operations. To help operators monitor
 
 The StarlingX Prometheus application (app-prometheus) packages the open source Prometheus stack as a common platform application. In StarlingX 13.0, StarlingX OpenStack is the only application that is integrated with it. Additional StarlingX applications will integrate with it in future releases.
 
-The application collects time-series metrics and stores them in one central place. It automatically discovers the metrics endpoints that applications register, which in 13.0 are the Ceilometer exporters, scrapes them on a fixed interval, and keeps the results in its time-series database. From there you can query your usage data with PromQL or the Prometheus HTTP API, and feed it into external dashboards and capacity planning tools.
+The application collects time-series metrics and stores them in one central place. It automatically discovers the metrics endpoints that applications register, which in the 13.0 release are the Ceilometer exporters, scrapes them on a fixed interval, and keeps the results in its time-series database. From there you can query your usage data with PromQL or the Prometheus HTTP API, and feed it into external dashboards and capacity planning tools.
 
 The Prometheus application is a platform application rather than part of the OpenStack application, and therefore you need to set it up separately by 'applying' it when you want to store metrics. You need to set up Prometheus before StarlingX OpenStack, so that it starts collecting Ceilometer metrics. If you already have StarlingX OpenStack up and running when starting the Prometheus application, just reapply StarlingX OpenStack to get the metrics collection going.
 
