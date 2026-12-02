@@ -2,7 +2,7 @@
 templateKey: blog-post
 title: Telemetry for OpenStack in StarlingX 13.0
 author: Cindy Spear
-date: 2026-11-25T00:00:00.000Z
+date: 2027-01-19T00:00:00.000Z
 category:
   - label: Features & Updates
     id: category-A7fnZYrE1
@@ -12,7 +12,7 @@ Telemetry is the largest new feature set in StarlingX OpenStack for the 13.0 rel
 Visibility is essential for reliable cloud operations. To help operators monitor health, track resource usage, and respond to issues proactively, StarlingX 13.0 introduces four new telemetry components:
 
 - **StarlingX Prometheus (app-prometheus):** a platform-managed application that provides centralized aggregation and storage of time-series data, for unified health tracking across your entire StarlingX cloud.
-- **OpenStack Prometheus Exporter:** an OpenStack service that exposes OpenStack control plane health and API responsiveness metrics, so you can track global resource quotas and core service availability in your OpenStack cloud.
+- **OpenStack Prometheus Exporter:**  an OpenStack service that exposes inventory, status and quota metrics for OpenStack resources and services, so you can track resource usage and core service availability in your OpenStack cloud.
 - **OpenStack Ceilometer:** an OpenStack telemetry agent that captures granular hypervisor and instance-level utilization data directly from the virtualization layer, so you can track resource consumption per tenant in your OpenStack cloud.
 - **OpenStack Aodh:** an alarm engine for your OpenStack cloud that evaluates user-defined rules and triggers actions, such as webhook notifications, when the conditions you define are met.
 
@@ -20,9 +20,9 @@ Visibility is essential for reliable cloud operations. To help operators monitor
 
 The StarlingX Prometheus application (app-prometheus) packages the open source Prometheus stack as a common platform application. In StarlingX 13.0, StarlingX OpenStack is the only application that is integrated with it. Additional StarlingX applications will integrate with it in future releases.
 
-The application collects time-series metrics and stores them in one central place, so you can track the health of your whole StarlingX cloud from a single view. It finds the Ceilometer exporters automatically, scrapes them on a fixed interval, and keeps the results in its time-series database. From there you can query your usage data with PromQL or the Prometheus HTTP API, and feed it into dashboards and capacity planning tools.
+The application collects time-series metrics and stores them in one central place. It automatically discovers the metrics endpoints that applications register, which in 13.0 are the Ceilometer exporters, scrapes them on a fixed interval, and keeps the results in its time-series database. From there you can query your usage data with PromQL or the Prometheus HTTP API, and feed it into external dashboards and capacity planning tools.
 
-The Prometheus application is a platform application rather than part of the OpenStack application. It comes uploaded but not applied, so you apply it when you want to store metrics. Apply it before you apply StarlingX OpenStack, so that Prometheus starts collecting Ceilometer metrics. If you apply it afterwards, reapply StarlingX OpenStack.
+The Prometheus application is a platform application rather than part of the OpenStack application, and therefore you need to set it up separately by 'applying' it when you want to store metrics. You need to set up Prometheus before StarlingX OpenStack, so that it starts collecting Ceilometer metrics. If you already have StarlingX OpenStack up and running when starting the Prometheus application, just reapply StarlingX OpenStack to get the metrics collection going.
 
 # OpenStack Prometheus Exporter
 
@@ -34,7 +34,7 @@ Each time your monitoring system scrapes it, the exporter queries the OpenStack 
 
 Ceilometer gives you the fine-grained view of your OpenStack cloud. It captures detailed data points that users or billing systems can use to track resource usage for each tenant. Ceilometer is enabled by default in the StarlingX OpenStack application and runs three components:
 
-- The **compute exporter** runs on each compute host and captures hypervisor and instance-level utilization directly from the virtualization layer, showing how much physical resource each tenant consumes.
+- The **compute exporter** runs on each compute host and captures hypervisor and instance-level utilization directly from the virtualization layer, showing the amount of physical resources each tenant consumes.
 - The **central exporter** polls OpenStack service APIs, such as Nova, Neutron, Glance and Cinder, to show the state and resource usage of each service.
 - The **notification agent** listens for OpenStack service notifications and turns them into events for Aodh.
 
