@@ -11,7 +11,7 @@ Telemetry is the largest new feature set in StarlingX OpenStack for the 13.0 rel
 
 Visibility is essential for reliable cloud operations. To help operators monitor health, track resource usage, and respond to issues proactively, StarlingX 13.0 introduces four new telemetry components:
 
-- **StarlingX Prometheus (app-prometheus):** a platform-managed application that provides centralized aggregation and storage of time-series data, for unified health tracking across your entire StarlingX cloud.
+- **StarlingX Prometheus (app-prometheus):** a platform-managed application that provides centralized aggregation and storage of metrics for unified health tracking across your entire StarlingX cloud.
 - **OpenStack Prometheus Exporter:**  an OpenStack service that exposes inventory, status and quota metrics for OpenStack resources and services, so you can track resource usage and core service availability in your OpenStack cloud.
 - **OpenStack Ceilometer:** an OpenStack telemetry agent that captures granular hypervisor and instance-level utilization data directly from the virtualization layer, so you can track resource consumption per tenant in your OpenStack cloud.
 - **OpenStack Aodh:** an alarm engine for your OpenStack cloud that evaluates user-defined rules and triggers actions, such as webhook notifications, when the conditions you define are met.
