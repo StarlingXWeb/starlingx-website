@@ -2,7 +2,7 @@
 templateKey: blog-post
 title: Introducing the OpenvSwitch Operator Application in StarlingX
 author: Andre Kantek
-date: 2026-11-30T12:00:00.000Z
+date: 2027-01-12T12:00:00.000Z
 category:
   - label: Features & Updates
     id: category-A7fnZYrE1
