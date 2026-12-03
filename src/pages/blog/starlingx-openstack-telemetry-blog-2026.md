@@ -2,12 +2,13 @@
 templateKey: blog-post
 title: Telemetry for OpenStack in StarlingX 13.0
 author: Cindy Spear
-date: 2027-01-19T00:00:00.000Z
+date: 2027-02-02T00:00:00.000Z
 category:
   - label: Features & Updates
     id: category-A7fnZYrE1
 ---
-Telemetry is the largest new feature set in StarlingX OpenStack for the 13.0 release, giving you the metrics, alarms and automated actions you need to keep an eye on your OpenStack cloud. <!-- more -->
+
+Telemetry is the largest new feature set in StarlingX OpenStack for the 13.0 release, giving you the metrics, alarms and automated actions you need to keep an eye on your OpenStack cloud.
 
 Visibility is essential for reliable cloud operations. To help operators monitor health, track resource usage, and respond to issues proactively, StarlingX 13.0 introduces four new telemetry components:
 
